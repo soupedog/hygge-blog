@@ -3,14 +3,23 @@ package hygge.blog.service.local.normal;
 import hygge.blog.common.HyggeRequestContext;
 import hygge.blog.common.HyggeRequestTracker;
 import hygge.blog.common.mapper.PoDtoMapper;
-import hygge.blog.domain.local.dto.*;
+import hygge.blog.domain.local.dto.AnnouncementDto;
+import hygge.blog.domain.local.dto.CategoryDto;
+import hygge.blog.domain.local.dto.HomepageFetchResult;
+import hygge.blog.domain.local.dto.QuoteInfo;
+import hygge.blog.domain.local.dto.TopicDto;
 import hygge.blog.domain.local.dto.inner.ArticleSummaryInfo;
 import hygge.blog.domain.local.dto.inner.TopicOverviewInfo;
-import hygge.blog.domain.local.po.*;
+import hygge.blog.domain.local.po.Announcement;
+import hygge.blog.domain.local.po.ArticleCountInfo;
+import hygge.blog.domain.local.po.Category;
+import hygge.blog.domain.local.po.Topic;
+import hygge.blog.domain.local.po.User;
 import hygge.util.template.HyggeJsonUtilContainer;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 
@@ -109,22 +118,21 @@ public class HomePageServiceImpl extends HyggeJsonUtilContainer {
     }
 
     /**
-     * 综合板块查询文章摘要
-     */
-    public ArticleSummaryInfo findArticleSummaryGeneral(int currentPage, int pageSize) {
-        return null;
-    }
-
-    /**
-     * 特定主题下查询文章摘要
+     * 特定主题下查询文章摘要(如果 tid 传入为 null 则不限制主题范围)
      */
     public ArticleSummaryInfo findArticleSummaryOfTopic(String tid, int currentPage, int pageSize) {
         HyggeRequestContext context = HyggeRequestTracker.getContext();
         User currentUser = context.getCurrentLoginUser();
         String secretKey = context.getObject(HyggeRequestContext.Key.SECRET_KEY);
 
-        Topic topic = topicService.findTopicByTid(tid, false);
-        List<Category> accessibleCategoryList = categoryService.getAccessibleCategoryList(secretKey, currentUser, collectionHelper.createCollection(topic.getTopicId()));
+        Collection<Integer> topicIdRequirement = null;
+
+        if (parameterHelper.isNotEmpty(tid)) {
+            Topic topic = topicService.findTopicByTid(tid, false);
+            topicIdRequirement = collectionHelper.createCollection(topic.getTopicId());
+        }
+
+        List<Category> accessibleCategoryList = categoryService.getAccessibleCategoryList(secretKey, currentUser, topicIdRequirement);
 
         List<Integer> accessibleCategoryIdList = collectionHelper.filterNonemptyItemAsArrayList(false, accessibleCategoryList, Category::getCategoryId);
         return articleService.findArticleSummaryInfoByCategoryId(accessibleCategoryIdList, accessibleCategoryList, context.isGuest() ? null : currentUser.getUserId(), currentPage, pageSize);

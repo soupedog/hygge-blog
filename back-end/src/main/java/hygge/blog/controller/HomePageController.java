@@ -59,7 +59,7 @@ public class HomePageController implements HomePageControllerDoc {
     @ControllerLog(inputParamEnable = false, outputParamEnable = false)
     public ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>> generalFetch(@RequestParam(required = false, defaultValue = "1") int currentPage,
                                                                                         @RequestParam(required = false, defaultValue = "5") int pageSize) {
-        return (ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>>) success(homePageService.findArticleSummaryGeneral(currentPage, pageSize));
+        return (ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>>) success(homePageService.findArticleSummaryOfTopic(null, currentPage, pageSize));
     }
 
     @Override
