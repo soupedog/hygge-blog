@@ -3,18 +3,10 @@ package hygge.blog.service.local.normal;
 import hygge.blog.common.HyggeRequestContext;
 import hygge.blog.common.HyggeRequestTracker;
 import hygge.blog.common.mapper.PoDtoMapper;
-import hygge.blog.domain.local.dto.AnnouncementDto;
-import hygge.blog.domain.local.dto.CategoryDto;
-import hygge.blog.domain.local.dto.HomepageFetchResult;
-import hygge.blog.domain.local.dto.QuoteInfo;
-import hygge.blog.domain.local.dto.TopicDto;
+import hygge.blog.domain.local.dto.*;
 import hygge.blog.domain.local.dto.inner.ArticleSummaryInfo;
 import hygge.blog.domain.local.dto.inner.TopicOverviewInfo;
-import hygge.blog.domain.local.po.Announcement;
-import hygge.blog.domain.local.po.ArticleCountInfo;
-import hygge.blog.domain.local.po.Category;
-import hygge.blog.domain.local.po.Topic;
-import hygge.blog.domain.local.po.User;
+import hygge.blog.domain.local.po.*;
 import hygge.util.template.HyggeJsonUtilContainer;
 import org.springframework.stereotype.Service;
 
@@ -116,6 +108,16 @@ public class HomePageServiceImpl extends HyggeJsonUtilContainer {
         return result;
     }
 
+    /**
+     * 综合板块查询文章摘要
+     */
+    public ArticleSummaryInfo findArticleSummaryGeneral(int currentPage, int pageSize) {
+        return null;
+    }
+
+    /**
+     * 特定主题下查询文章摘要
+     */
     public ArticleSummaryInfo findArticleSummaryOfTopic(String tid, int currentPage, int pageSize) {
         HyggeRequestContext context = HyggeRequestTracker.getContext();
         User currentUser = context.getCurrentLoginUser();
@@ -128,6 +130,9 @@ public class HomePageServiceImpl extends HyggeJsonUtilContainer {
         return articleService.findArticleSummaryInfoByCategoryId(accessibleCategoryIdList, accessibleCategoryList, context.isGuest() ? null : currentUser.getUserId(), currentPage, pageSize);
     }
 
+    /**
+     * 特定类别下查询文章摘要
+     */
     public ArticleSummaryInfo findArticleSummaryOfCategory(String cid, int currentPage, int pageSize) {
         HyggeRequestContext context = HyggeRequestTracker.getContext();
         User currentUser = context.getCurrentLoginUser();

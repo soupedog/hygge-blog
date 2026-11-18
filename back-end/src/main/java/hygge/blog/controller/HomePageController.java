@@ -55,6 +55,14 @@ public class HomePageController implements HomePageControllerDoc {
     }
 
     @Override
+    @GetMapping("/home/fetch/general")
+    @ControllerLog(inputParamEnable = false, outputParamEnable = false)
+    public ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>> generalFetch(@RequestParam(required = false, defaultValue = "1") int currentPage,
+                                                                                        @RequestParam(required = false, defaultValue = "5") int pageSize) {
+        return (ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>>) success(homePageService.findArticleSummaryGeneral(currentPage, pageSize));
+    }
+
+    @Override
     @GetMapping("/home/fetch/topic/{tid}")
     @ControllerLog(inputParamEnable = false, outputParamEnable = false)
     public ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>> topicInfoFetch(@PathVariable("tid") String tid,
