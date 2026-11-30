@@ -132,7 +132,7 @@
                 <stackTrace>
                     <fieldName>error</fieldName>
                     <throwableConverter class="net.logstash.logback.stacktrace.ShortenedThrowableConverter">
-                        <!-- 最大异常深度 -->
+                        <!-- 最大异常深度(-1 代表不做限制) -->
                         <maxDepthPerThrowable>50</maxDepthPerThrowable>
                         <!-- 最大总堆栈深度 -->
                         <maxLength>2048</maxLength>
