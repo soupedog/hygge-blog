@@ -36,7 +36,16 @@
                     <artifactId>httpclient</artifactId>
                     <groupId>org.apache.httpcomponents</groupId>
                 </exclusion>
+                <exclusion>
+                    <artifactId>hygge-logging-logback</artifactId>
+                    <groupId>io.github.soupedog</groupId>
+                </exclusion>
             </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>io.github.soupedog</groupId>
+            <artifactId>hygge-commons-spring-boot</artifactId>
+            <version>${hygge.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.httpcomponents.client5</groupId>
