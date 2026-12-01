@@ -22,7 +22,7 @@ public interface HomePageControllerDoc extends HyggeBlogController<ResponseEntit
     @Operation(summary = "主页数据拉取", description = "在主页初次加载时需要拉取的数据")
     ResponseEntity<HyggeBlogControllerResponse<HomepageFetchResult>> homepageFetch(int pageSize);
 
-    @Operation(summary = "主页数据拉取", description = "综合板块加载时需要拉取的数据")
+    @Operation(summary = "综合主题数据拉取", description = "综合主题加载时需要拉取的数据")
     ResponseEntity<HyggeBlogControllerResponse<ArticleSummaryInfo>> generalFetch(int currentPage, int pageSize);
 
     @Operation(summary = "查询特定主题下的文章", description = "在主题加载时需要拉取的数据")

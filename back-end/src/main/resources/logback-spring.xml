@@ -181,6 +181,7 @@
 
                     <loggerName>
                         <fieldName>logger</fieldName>
+                        <shortenedLoggerNameLength>39</shortenedLoggerNameLength>
                     </loggerName>
                 </providers>
             </encoder>
