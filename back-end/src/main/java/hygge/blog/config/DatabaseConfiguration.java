@@ -1,4 +1,4 @@
-package hygge.blog.config.database;
+package hygge.blog.config;
 
 import hygge.commons.spring.config.configuration.definition.HyggeSpringConfigurationProperties;
 import lombok.Generated;

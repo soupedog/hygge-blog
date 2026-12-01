@@ -1,4 +1,4 @@
-package hygge.blog.config.backgroundjob;
+package hygge.blog.config;
 
 import hygge.blog.service.local.EventServiceImpl;
 import hygge.blog.service.local.normal.ArticleBrowseLogServiceImpl;

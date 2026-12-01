@@ -1,4 +1,4 @@
-package hygge.blog.config.elasticsearch;
+package hygge.blog.config;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;

@@ -1,4 +1,4 @@
-package hygge.blog.config.cache;
+package hygge.blog.config;
 
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.springframework.cache.CacheManager;

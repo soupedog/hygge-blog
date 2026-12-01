@@ -1,4 +1,4 @@
-package hygge.blog.config.elasticsearch;
+package hygge.blog.config;
 
 import hygge.commons.spring.config.configuration.definition.HyggeSpringConfigurationProperties;
 import lombok.Generated;

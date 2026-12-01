@@ -1,4 +1,4 @@
-package hygge.blog.config.swagger;
+package hygge.blog.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;

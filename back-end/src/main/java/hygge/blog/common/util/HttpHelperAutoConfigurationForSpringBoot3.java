@@ -1,4 +1,4 @@
-package hygge.blog.config.util.http;
+package hygge.blog.common.util;
 
 import hygge.commons.spring.config.configuration.definition.HyggeAutoConfiguration;
 import hygge.web.config.HttpHelperAutoConfiguration;

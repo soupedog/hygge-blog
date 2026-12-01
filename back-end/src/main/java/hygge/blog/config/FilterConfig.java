@@ -1,4 +1,4 @@
-package hygge.blog.config.filter;
+package hygge.blog.config;
 
 import hygge.blog.filter.HyggeRequestFilter;
 import hygge.blog.filter.LoginFilter;

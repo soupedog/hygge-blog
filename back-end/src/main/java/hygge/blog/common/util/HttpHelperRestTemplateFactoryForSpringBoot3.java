@@ -1,4 +1,4 @@
-package hygge.blog.config.util.http;
+package hygge.blog.common.util;
 
 import hygge.commons.exception.UtilRuntimeException;
 import hygge.web.util.http.configuration.HttpHelperConfiguration;

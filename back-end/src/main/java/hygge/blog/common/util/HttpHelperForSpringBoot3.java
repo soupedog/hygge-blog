@@ -1,4 +1,4 @@
-package hygge.blog.config.util.http;
+package hygge.blog.common.util;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import hygge.commons.exception.UtilRuntimeException;

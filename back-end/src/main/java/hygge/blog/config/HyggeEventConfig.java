@@ -1,4 +1,4 @@
-package hygge.blog.config.event;
+package hygge.blog.config;
 
 import hygge.blog.event.listener.ESRefreshListener;
 import hygge.blog.event.listener.FileLinkCacheRemoveListener;
