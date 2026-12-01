@@ -14,6 +14,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -53,7 +54,10 @@ public class LoginFilter extends AbstractHyggeRequestFilter {
      */
     private final Map<String, UserTypeEnum[]> directMatcherMap = new ConcurrentHashMap<>();
 
-    public LoginFilter(UserTokenServiceImpl userTokenService, UserServiceImpl userService, RequestMappingHandlerMapping handlerMapping) {
+    /**
+     * spring-boot-starter-actuator 会添加额外 RequestMappingHandlerMapping 实例，@Qualifier 主动指明以防相互冲突
+     */
+    public LoginFilter(UserTokenServiceImpl userTokenService, UserServiceImpl userService, @Qualifier("requestMappingHandlerMapping") RequestMappingHandlerMapping handlerMapping) {
         this.userTokenService = userTokenService;
         this.userService = userService;
         this.handlerMapping = handlerMapping;
