@@ -8,8 +8,8 @@ import hygge.blog.domain.local.po.view.FileInfoView;
 import hygge.blog.service.local.FileServiceImpl;
 import hygge.blog.service.local.inner.file.FileOperationResult;
 import hygge.blog.service.local.inner.file.FileOperationTool;
-import hygge.blog.service.local.inner.file.picker.ApiFileNoLinkPicker;
-import hygge.blog.service.local.inner.file.picker.NginxFileNoLinkPicker;
+import hygge.blog.service.local.inner.file.picker.impl.ApiFileLinkPicker;
+import hygge.blog.service.local.inner.file.picker.impl.NginxFileLinkPicker;
 import hygge.blog.service.local.normal.PermissionServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
@@ -25,10 +25,10 @@ import java.util.Optional;
 @Slf4j
 public class ImageResourceServerToLocalVisitor implements Visitor<Image> {
     private final String pathPrefix;
-    private final ApiFileNoLinkPicker apiFileNoLinkPicker;
-    private final NginxFileNoLinkPicker nginxFileNoLinkPicker;
+    private final ApiFileLinkPicker apiFileNoLinkPicker;
+    private final NginxFileLinkPicker nginxFileNoLinkPicker;
 
-    public ImageResourceServerToLocalVisitor(String pathPrefix, ApiFileNoLinkPicker apiFileNoLinkPicker, NginxFileNoLinkPicker nginxFileNoLinkPicker) {
+    public ImageResourceServerToLocalVisitor(String pathPrefix, ApiFileLinkPicker apiFileNoLinkPicker, NginxFileLinkPicker nginxFileNoLinkPicker) {
         // 自动去除结尾反斜杠
         this.pathPrefix = pathPrefix.endsWith("/")
                 ? pathPrefix.substring(0, pathPrefix.length() - 1)
@@ -41,7 +41,7 @@ public class ImageResourceServerToLocalVisitor implements Visitor<Image> {
     public void visit(@NotNull Image image) {
         String rawUrl = image.getUrl().toString();
 
-        String fileNo = apiFileNoLinkPicker.tryToGetFileNo(rawUrl);
+        String fileNo = apiFileNoLinkPicker.tryToGetInfo(rawUrl);
 
         if (fileNo != null) {
             FileOperationResult copyResult = tryToCopyToLocal(fileNo);

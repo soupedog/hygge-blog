@@ -4,7 +4,7 @@ import com.vladsch.flexmark.ast.Image;
 import com.vladsch.flexmark.util.ast.Visitor;
 import com.vladsch.flexmark.util.sequence.BasedSequence;
 import hygge.blog.domain.local.po.Article;
-import hygge.blog.service.local.FileNoPickerServiceImpl;
+import hygge.blog.service.local.LinkPickerServiceImpl;
 import hygge.blog.service.local.inner.markdown.ReplaceCheckResult;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
@@ -18,7 +18,7 @@ public class ArticleImageVisitorForSave implements Visitor<Image> {
     private final ArticleResourceReplacerForSave resourceReplacer;
     private final Article article;
 
-    public ArticleImageVisitorForSave(Article article, FileNoPickerServiceImpl fileNoPickerService) {
+    public ArticleImageVisitorForSave(Article article, LinkPickerServiceImpl fileNoPickerService) {
         this.resourceReplacer = new ArticleResourceReplacerForSave(article, fileNoPickerService.apiFileNoLinkPicker, fileNoPickerService.nginxFileNoLinkPicker);
         this.article = article;
     }

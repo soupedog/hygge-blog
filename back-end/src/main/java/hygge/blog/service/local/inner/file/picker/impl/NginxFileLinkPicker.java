@@ -1,8 +1,9 @@
-package hygge.blog.service.local.inner.file.picker;
+package hygge.blog.service.local.inner.file.picker.impl;
 
 import hygge.blog.domain.local.enums.FileTypeEnum;
 import hygge.blog.domain.local.po.view.FileInfoView;
 import hygge.blog.service.local.FileServiceImpl;
+import hygge.blog.service.local.inner.file.picker.HyggeLinkPicker;
 import hygge.commons.exception.InternalRuntimeException;
 import hygge.util.UtilCreator;
 import lombok.Getter;
@@ -18,11 +19,13 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
+ * 将 NGINX 暴露的文件链接解析成 fileNo
+ *
  * @author Xavier
  * @date 2026/5/19
  */
 @Slf4j
-public class NginxFileNoLinkPicker implements HyggeFileNoLinkPicker {
+public class NginxFileLinkPicker implements HyggeLinkPicker {
     private final Pattern pattern;
     public final String nginxUrlPrefix;
     @Getter
@@ -31,7 +34,7 @@ public class NginxFileNoLinkPicker implements HyggeFileNoLinkPicker {
     private boolean validateMode = true;
     private Map<String, FileInfoView> forValidateMap;
 
-    public NginxFileNoLinkPicker(String nginxUrlPrefix, FileServiceImpl fileService) {
+    public NginxFileLinkPicker(String nginxUrlPrefix, FileServiceImpl fileService) {
         // 自动去除结尾反斜杠
         String normalizedPrefix = nginxUrlPrefix.endsWith("/")
                 ? nginxUrlPrefix.substring(0, nginxUrlPrefix.length() - 1)
@@ -46,8 +49,11 @@ public class NginxFileNoLinkPicker implements HyggeFileNoLinkPicker {
         cleanForValidate();
     }
 
+    /**
+     * 从 targetLink 中尝试获取 fileNo
+     */
     @Override
-    public String tryToGetFileNo(String targetLink) {
+    public String tryToGetInfo(String targetLink) {
         if (targetLink == null || targetLink.isEmpty()) {
             return null;
         }
@@ -106,7 +112,7 @@ public class NginxFileNoLinkPicker implements HyggeFileNoLinkPicker {
                 link = link + "?fileKey=XXXXXX";
             }
 
-            if (!fileTypeEnum.name().equals(tryToGetFileNo(link))) {
+            if (!fileTypeEnum.name().equals(tryToGetInfo(link))) {
                 throw new InternalRuntimeException(this.getClass().getSimpleName() + " init failed(" + link + ").");
             }
             successLinks.add(link);

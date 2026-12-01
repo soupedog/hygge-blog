@@ -1,5 +1,6 @@
-package hygge.blog.service.local.inner.file.picker;
+package hygge.blog.service.local.inner.file.picker.impl;
 
+import hygge.blog.service.local.inner.file.picker.HyggeLinkPicker;
 import hygge.commons.exception.InternalRuntimeException;
 import hygge.util.UtilCreator;
 import hygge.util.definition.RandomHelper;
@@ -15,20 +16,23 @@ import java.util.regex.Pattern;
  * @date 2025/11/10
  */
 @Slf4j
-public class ApiFileNoLinkPicker implements HyggeFileNoLinkPicker {
+public class ApiFileLinkPicker implements HyggeLinkPicker {
     private final Pattern pattern;
-    public final String apiUrlPrefix;
+    public final String apiFileUrlPrefix;
 
-    public ApiFileNoLinkPicker(String apiUrlPrefix) {
-        String regex = String.format("^%s([0-9a-fA-F]{32})(?:[?#].*)?", apiUrlPrefix);
+    public ApiFileLinkPicker(String apiFileUrlPrefix) {
+        String regex = String.format("^%s([0-9a-fA-F]{32})(?:[?#].*)?", Pattern.quote(apiFileUrlPrefix));
 
         this.pattern = Pattern.compile(regex);
-        this.apiUrlPrefix = apiUrlPrefix;
+        this.apiFileUrlPrefix = apiFileUrlPrefix;
         validate();
     }
 
+    /**
+     * 从 targetLink 中尝试获取 fileNo
+     */
     @Override
-    public String tryToGetFileNo(String targetLink) {
+    public String tryToGetInfo(String targetLink) {
         if (targetLink == null || targetLink.isEmpty()) {
             return null;
         }
@@ -43,8 +47,8 @@ public class ApiFileNoLinkPicker implements HyggeFileNoLinkPicker {
 
     @Override
     public void validate() {
-        String exampleLink = apiUrlPrefix + UtilCreator.INSTANCE.getDefaultInstance(RandomHelper.class).randomUUID(true);
-        String fileNo = tryToGetFileNo(exampleLink);
+        String exampleLink = apiFileUrlPrefix + UtilCreator.INSTANCE.getDefaultInstance(RandomHelper.class).randomUUID(true);
+        String fileNo = tryToGetInfo(exampleLink);
 
         if (fileNo != null) {
             log.info("{} init success! exampleLink:{} → result:{}", this.getClass().getSimpleName(), exampleLink, fileNo);

@@ -24,9 +24,9 @@ public class ArticleContentServiceImpl {
     private static final Parser parser = Parser.builder().build();
     private static final Formatter formatter = Formatter.builder().build();
 
-    private final FileNoPickerServiceImpl fileNoPickerService;
+    private final LinkPickerServiceImpl fileNoPickerService;
 
-    public ArticleContentServiceImpl(FileNoPickerServiceImpl fileNoPickerService, CacheServiceWithBusinessLogicImpl cacheServiceWithBusinessLogic) {
+    public ArticleContentServiceImpl(LinkPickerServiceImpl fileNoPickerService, CacheServiceWithBusinessLogicImpl cacheServiceWithBusinessLogic) {
         this.fileNoPickerService = fileNoPickerService;
         this.visitor_for_expose = new NodeVisitor(
                 new VisitHandler<>(Image.class, new ArticleImageVisitorForExpose(cacheServiceWithBusinessLogic))

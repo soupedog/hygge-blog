@@ -22,7 +22,7 @@ import hygge.blog.repository.database.FileInfoViewDao;
 import hygge.blog.service.local.inner.file.CacheFileKeyKeeper;
 import hygge.blog.service.local.inner.file.FileOperationResult;
 import hygge.blog.service.local.inner.file.FileOperationTool;
-import hygge.blog.service.local.inner.file.FileUrlBuilder;
+import hygge.blog.service.local.inner.file.ResourceUrlBuilder;
 import hygge.blog.service.local.normal.CategoryServiceImpl;
 import hygge.blog.service.local.normal.PermissionServiceImpl;
 import hygge.blog.service.local.normal.UserServiceImpl;
@@ -80,7 +80,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
     private final CategoryServiceImpl categoryService;
     private final FileInfoDao fileInfoDao;
     private final FileInfoViewDao fileInfoViewDao;
-    private final FileUrlBuilder fileUrlBuilder;
+    private final ResourceUrlBuilder resourceUrlBuilder;
     private final CacheFileKeyKeeper fileKeyKeeper;
     private final EventServiceImpl eventService;
 
@@ -94,14 +94,14 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
         forUpdate.add(new ColumnInfo(true, false, "fileCacheType", null).toStringColumn(1, 30));
     }
 
-    public FileServiceImpl(NamedParameterJdbcTemplate namedParameterJdbcTemplate, UserServiceImpl userService, PermissionServiceImpl permissionService, CategoryServiceImpl categoryService, FileInfoDao fileInfoDao, FileInfoViewDao fileInfoViewDao, FileUrlBuilder fileUrlBuilder, CacheFileKeyKeeper fileKeyKeeper, EventServiceImpl eventService) {
+    public FileServiceImpl(NamedParameterJdbcTemplate namedParameterJdbcTemplate, UserServiceImpl userService, PermissionServiceImpl permissionService, CategoryServiceImpl categoryService, FileInfoDao fileInfoDao, FileInfoViewDao fileInfoViewDao, ResourceUrlBuilder resourceUrlBuilder, CacheFileKeyKeeper fileKeyKeeper, EventServiceImpl eventService) {
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
         this.userService = userService;
         this.permissionService = permissionService;
         this.categoryService = categoryService;
         this.fileInfoDao = fileInfoDao;
         this.fileInfoViewDao = fileInfoViewDao;
-        this.fileUrlBuilder = fileUrlBuilder;
+        this.resourceUrlBuilder = resourceUrlBuilder;
         this.fileKeyKeeper = fileKeyKeeper;
         this.eventService = eventService;
     }
@@ -141,7 +141,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
             return null;
         }
 
-        return fileUrlBuilder.getFileApiLinkByFileNo(fileNo);
+        return resourceUrlBuilder.getFileApiLinkByFileNo(fileNo);
     }
 
     public CacheObjectContainer.FileAccessUrl getFileAccessUrl(String fileNo) {
@@ -261,7 +261,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
                     // 文件所属于公开类别则使用 Nginx 创建副本
                     fileInfo.setFileCacheType(FileCacheTypeEnum.NGINX);
                     fileInfo.setDescription(FileDescription.builder()
-                            .nginxLink(fileUrlBuilder.getFileNginxLinkByRelativePath(fileInfo.returnRelativePath()))
+                            .nginxLink(resourceUrlBuilder.getFileNginxLinkByRelativePath(fileInfo.returnRelativePath()))
                             .build());
                 }
 
@@ -354,7 +354,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
 
         boolean copyTypeChanged = newOne.getFileCacheType() != null && !fileInfoViewInDB.getFileCacheType().equals(newOne.getFileCacheType());
 
-        String nginxLink = fileUrlBuilder.getFileNginxLinkByRelativePath(fileInfoViewInDB.returnRelativePath());
+        String nginxLink = resourceUrlBuilder.getFileNginxLinkByRelativePath(fileInfoViewInDB.returnRelativePath());
 
         if (copyTypeChanged) {
             if (fileInfoViewInDB.getFileCacheType().equals(FileCacheTypeEnum.DEFAULT)) {
@@ -468,12 +468,12 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
 
     private void initLinkForDto(FileInfoDto dto) {
         // 初始化 API 链接
-        dto.setApiLink(fileUrlBuilder.getFileApiLinkByFileNo(dto.getFileNo()));
+        dto.setApiLink(resourceUrlBuilder.getFileApiLinkByFileNo(dto.getFileNo()));
         // 检测是否存在硬盘副本
         String cachePath = fileRootPath + dto.getRelativePath();
         File file = new File(cachePath);
         if (file.exists()) {
-            dto.setCacheLink(fileUrlBuilder.getFileNginxLinkByRelativePath(dto.getRelativePath()));
+            dto.setCacheLink(resourceUrlBuilder.getFileNginxLinkByRelativePath(dto.getRelativePath()));
         }
     }
 
@@ -502,7 +502,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
                 .map(fileInfoBase -> new MapSqlParameterSource()
                         .addValue("fileNo", fileInfoBase.getFileNo())
                         .addValue("cacheType", fileInfoBase.getFileCacheType().getValue())
-                        .addValue("cacheLink", fileUrlBuilder.getFileNginxLinkByRelativePath(fileInfoBase.returnRelativePath())))
+                        .addValue("cacheLink", resourceUrlBuilder.getFileNginxLinkByRelativePath(fileInfoBase.returnRelativePath())))
                 .toArray(SqlParameterSource[]::new);
 
         int[] updateCounts = namedParameterJdbcTemplate.batchUpdate(sql, batch);
@@ -527,7 +527,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
         boolean result = copyResult.isSuccess();
 
         if (result) {
-            fileInfoDao.updateFileCacheLink(fileNo, FileCacheTypeEnum.NGINX, fileUrlBuilder.getFileNginxLinkByRelativePath(fileInfo.returnRelativePath()));
+            fileInfoDao.updateFileCacheLink(fileNo, FileCacheTypeEnum.NGINX, resourceUrlBuilder.getFileNginxLinkByRelativePath(fileInfo.returnRelativePath()));
         }
 
         if (!forceOverWrite) {
@@ -606,7 +606,7 @@ public class FileServiceImpl extends HyggeJsonUtilContainer {
         }
 
         // 更新数据库记录
-        String cacheLink = fileUrlBuilder.getFileNginxLinkByRelativePath(fileInfo.returnRelativePath());
+        String cacheLink = resourceUrlBuilder.getFileNginxLinkByRelativePath(fileInfo.returnRelativePath());
         fileInfoDao.updateFileCacheLink(fileInfo.getFileNo(), FileCacheTypeEnum.NGINX, cacheLink);
     }
 

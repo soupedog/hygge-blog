@@ -21,9 +21,9 @@ public class MarkdownContentServiceImpl {
     private static final Parser parser = Parser.builder().build();
     private static final Formatter formatter = Formatter.builder().build();
 
-    private final FileNoPickerServiceImpl fileNoPickerService;
+    private final LinkPickerServiceImpl fileNoPickerService;
 
-    public MarkdownContentServiceImpl(FileNoPickerServiceImpl fileNoPickerService, CacheFileKeyKeeper fileKeyKeeper) {
+    public MarkdownContentServiceImpl(LinkPickerServiceImpl fileNoPickerService, CacheFileKeyKeeper fileKeyKeeper) {
         this.fileNoPickerService = fileNoPickerService;
     }
 
