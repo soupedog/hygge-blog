@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Configuration;
  */
 @Slf4j
 @Configuration
-public class HttpHelperAutoConfigurationForSpringBoot3 implements HyggeAutoConfiguration {
+public class HttpHelperRefactor implements HyggeAutoConfiguration {
     @Bean("defaultHttpHelperRestTemplateFactory")
     public HttpHelperRestTemplateFactory defaultHttpHelperRestTemplateFactory(HttpHelperConfiguration httpHelperConfiguration) {
         return new HttpHelperRestTemplateFactoryForSpringBoot3(httpHelperConfiguration);
@@ -25,7 +25,7 @@ public class HttpHelperAutoConfigurationForSpringBoot3 implements HyggeAutoConfi
 
     @Bean("defaultHttpHelper")
     public HttpHelperForSpringBoot3 defaultHttpHelper(HttpHelperRestTemplateFactory httpHelperRestTemplateFactory, HttpHelperLogger httpHelperLogger, HttpHelperResponseEntityReader httpHelperResponseEntityReader) {
-        log.info("HttpHelperForSpringBoot3 start to init.");
+        log.info("HttpHelper For SpringBoot 3.x start to init.");
         return new HttpHelperForSpringBoot3(httpHelperRestTemplateFactory, httpHelperLogger, httpHelperResponseEntityReader);
     }
 }

@@ -22,7 +22,7 @@
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <hygge.version>0.0.28</hygge.version>
+        <hygge.version>0.0.29</hygge.version>
         <mapstruct.version>1.5.3.Final</mapstruct.version>
     </properties>
 
@@ -35,10 +35,6 @@
                 <exclusion>
                     <artifactId>httpclient</artifactId>
                     <groupId>org.apache.httpcomponents</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>hygge-logging-logback</artifactId>
-                    <groupId>io.github.soupedog</groupId>
                 </exclusion>
             </exclusions>
         </dependency>
