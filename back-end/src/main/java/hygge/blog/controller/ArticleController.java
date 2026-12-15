@@ -8,7 +8,6 @@ import hygge.blog.domain.local.bo.HyggeBlogControllerResponse;
 import hygge.blog.domain.local.dto.ArticleDto;
 import hygge.blog.domain.local.po.Article;
 import hygge.blog.domain.local.po.User;
-import hygge.blog.service.local.ArticleContentServiceImpl;
 import hygge.blog.service.local.normal.ArticleBrowseLogServiceImpl;
 import hygge.blog.service.local.normal.ArticleServiceImpl;
 import hygge.commons.annotation.HyggeExpressionForOutputFunction;
@@ -35,12 +34,10 @@ import java.util.Optional;
 public class ArticleController implements ArticleControllerDoc {
     private final ArticleServiceImpl articleService;
     private final ArticleBrowseLogServiceImpl articleBrowseLogService;
-    private final ArticleContentServiceImpl articleContentService;
 
-    public ArticleController(ArticleServiceImpl articleService, ArticleBrowseLogServiceImpl articleBrowseLogService, ArticleContentServiceImpl articleContentService) {
+    public ArticleController(ArticleServiceImpl articleService, ArticleBrowseLogServiceImpl articleBrowseLogService) {
         this.articleService = articleService;
         this.articleBrowseLogService = articleBrowseLogService;
-        this.articleContentService = articleContentService;
     }
 
     @Override
