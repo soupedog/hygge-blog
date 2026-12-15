@@ -13,7 +13,6 @@ import hygge.blog.service.local.normal.ArticleBrowseLogServiceImpl;
 import hygge.blog.service.local.normal.ArticleServiceImpl;
 import hygge.commons.annotation.HyggeExpressionForOutputFunction;
 import hygge.web.util.log.annotation.ControllerLog;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -67,14 +66,9 @@ public class ArticleController implements ArticleControllerDoc {
                                                                                @RequestParam(required = false, defaultValue = "false") boolean raw) {
         HyggeRequestContext context = HyggeRequestTracker.getContext();
 
-        ArticleDto result = articleService.findArticleDetailByAid(true, aid);
+        ArticleDto result = articleService.findArticleDetailByAid(raw, aid, true);
 
         if (result != null) {
-            // 文本替换(该站点受保护文件，发放图片一次性授权)
-            if (!raw) {
-                String newContent = articleContentService.forExposeContent(result.getContent());
-                result.setContent(newContent);
-            }
             // 非管理员则记录访问日志
             if (!context.isMaintainer()) {
                 articleBrowseLogService.insertArticleBrowseLogAsync(result.getAid(),

@@ -129,7 +129,7 @@ public class ArticleServiceImpl extends HyggeJsonUtilContainer {
         if (content == null || content.trim().isEmpty()) {
             article.setWordCount(0);
         } else {
-            String newContent = articleContentService.forSaveContent(article);
+            String newContent = articleContentService.saveStrategy(article);
             article.setContent(newContent);
             article.setWordCount(MarkdownWordCounter.count(article.getContent()));
         }
@@ -181,10 +181,13 @@ public class ArticleServiceImpl extends HyggeJsonUtilContainer {
             articleInDB.setOrderCategory(null);
         }
 
+        articleContentService.saveStrategy(articleInDB);
+
         Article result = articleDao.save(articleInDB);
 
         Integer articleId = result.getArticleId();
         eventService.refreshArticleByArticleId(false, articleId);
+
         return result;
     }
 
@@ -247,7 +250,7 @@ public class ArticleServiceImpl extends HyggeJsonUtilContainer {
         return result;
     }
 
-    public ArticleDto findArticleDetailByAid(boolean pageViewsIncrease, String aid) {
+    public ArticleDto findArticleDetailByAid(boolean isRaw, String aid, boolean pageViewsIncrease) {
         parameterHelper.stringNotEmpty("aid", (Object) aid);
 
         Article article = articleDao.findArticleByAid(aid);
@@ -290,6 +293,12 @@ public class ArticleServiceImpl extends HyggeJsonUtilContainer {
                 // 文章作者不是自己
                 increasePageViewsAsync(article.getArticleId());
             }
+        }
+
+        // 文本替换(1：该站点受保护文件，发放图片一次性授权 2：本站点文章相对链接替换为全路径链接)
+        if (!isRaw) {
+            String newContent = articleContentService.exposeStrategy(article);
+            result.setContent(newContent);
         }
 
         return result;

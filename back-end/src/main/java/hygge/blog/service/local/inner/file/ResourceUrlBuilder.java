@@ -18,7 +18,7 @@ public class ResourceUrlBuilder {
                               @Value("${hyyge.blog.post.expose.api.prefix}") String apiPostUrlPrefix) {
         this.apiFileUrlPrefix = autoFillForwardSlashToEnd(apiFileUrlPrefix);
         this.nginxFileUrlPrefix = autoRemoveLastForwardSlash(nginxFileUrlPrefix);
-        this.apiPostUrlPrefix = autoRemoveLastForwardSlash(apiPostUrlPrefix);
+        this.apiPostUrlPrefix = autoFillForwardSlashToEnd(apiPostUrlPrefix);
     }
 
     public String getFileNginxLinkByRelativePath(String relativePath) {
