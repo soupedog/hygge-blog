@@ -26,9 +26,9 @@ public class MarkdownHyperlinkStrategy implements MarkdownStrategy<Link> {
     private final ApiPostLinkPicker apiPostLinkPicker;
     private final ResourceUrlBuilder resourceUrlBuilder;
 
-    public MarkdownHyperlinkStrategy(ResourceUrlBuilder resourceUrlBuilder, LinkPickerServiceImpl linkPickerService, ResourceUrlBuilder resourceUrlBuilder1) {
+    public MarkdownHyperlinkStrategy(ResourceUrlBuilder resourceUrlBuilder, LinkPickerServiceImpl linkPickerService) {
         this.apiPostLinkPicker = linkPickerService.apiPostLinkPicker;
-        this.resourceUrlBuilder = resourceUrlBuilder1;
+        this.resourceUrlBuilder = resourceUrlBuilder;
     }
 
     @Override
